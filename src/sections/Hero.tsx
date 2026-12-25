@@ -1,7 +1,9 @@
+import type { CSSProperties } from 'react'
 import { AlertCircleIcon, CloudAlertIcon, CreditCardNotAcceptIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Button } from '../components/Button'
 import { IssueMeta } from '../components/IssueMeta'
+import { ScrambleCode } from '../components/ScrambleCode'
 import './Hero.css'
 
 const issues = [
@@ -10,6 +12,8 @@ const issues = [
   { title: 'Payment webhook timeout', file: 'webhooks/stripe.ts:88', users: '65 users', time: '9 min.', color: 'blue', icon: CreditCardNotAcceptIcon },
 ]
 
+// The code beside the card. Each block scrambles from one snippet to the next.
+// Keep lines to 57 letters, the width set in Hero.css.
 const setupCode = `import * as Traceframe from '@traceframe/node';
 
 Traceframe.init({
@@ -23,21 +27,51 @@ Traceframe.init({
   ],
 });`
 
+const captureCode = `app.post('/checkout', async (req, res, next) => {
+  const span = Traceframe.startSpan({ name: 'payment' });
+
+  try {
+    const cart = await loadCart(req.session.cartId);
+    const order = await processPayment(cart, req.user);
+    res.status(201).json({ id: order.id, ok: true });
+  } catch (err) {
+    Traceframe.captureException(err, { user: req.user });
+    next(err);
+  } finally { span.end(); }
+});`
+
+const alertCode = `export const checkoutAlert = Traceframe.defineAlert({
+  name: 'Checkout errors above normal',
+  when: ({ issue }) => issue.usersAffected > 10,
+  groupBy: ['release', 'environment', 'file'],
+  notify: [
+    slack({ channel: '#eng-alerts', mention: 'team' }),
+    pagerduty({ service: 'checkout', urgency: 'high' }),
+    linear({ team: 'Payments', label: 'live-bug' }),
+  ],
+  resolveAfter: '30m',
+  owner: 'payments-team',
+});`
+
+const leftSnippets = [setupCode, captureCode, alertCode]
+const rightSnippets = [setupCode, alertCode, captureCode]
+
 export function Hero() {
   return (
     <section className="hero">
       <div className="hero-art" aria-hidden="true">
+        <div className="hero-glow" />
         <div className="dots" />
-        <pre className="hero-code hero-code-left">{setupCode}</pre>
-        <pre className="hero-code hero-code-right">{setupCode}</pre>
+        <ScrambleCode className="hero-code hero-code-left" snippets={leftSnippets} delay={2200} />
+        <ScrambleCode className="hero-code hero-code-right" snippets={rightSnippets} delay={4900} />
 
         <div className="hero-window edge">
           <div className="hero-window-bar">
             <i /><i /><i />
             <span>Live Issues</span>
           </div>
-          {issues.map((issue) => (
-            <div className="hero-issue" key={issue.title}>
+          {issues.map((issue, index) => (
+            <div className="hero-issue" key={issue.title} style={{ '--i': index } as CSSProperties}>
               <span className={`issue-icon issue-${issue.color}`}>
                 <HugeiconsIcon icon={issue.icon} size={20} />
               </span>

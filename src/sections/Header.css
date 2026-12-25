@@ -1,6 +1,6 @@
 .site-header {
   position: absolute;
-  top: 80px;
+  top: 32px; /* Plus the 8px padding below, so the menu sits 40px from the top. */
   left: 50%;
   z-index: 10;
   display: flex;
