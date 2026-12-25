@@ -10,26 +10,55 @@
 }
 
 .quotes {
-  display: flex;
+  /* Fine-tune the change between quotes here. */
+  --quote-out: 0.25s;  /* How long the old quote takes to fade away. */
+  --quote-in: 0.7s;    /* How long the new quote takes to settle in. */
+  --quote-blur: 8px;   /* How soft a quote is while it is hidden. */
+  --quote-rise: 10px;  /* How far the new quote moves up as it appears. */
+
+  display: grid;
   width: min(100% - var(--gutter) * 2, 658px);
   margin: 128px auto 64px;
-  overflow-x: auto;
-  border-radius: var(--radius-card);
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.quotes li {
-  flex: 0 0 100%;
-  min-width: 0;
-  scroll-snap-align: start;
-}
-
-.quote {
-  height: 100%;
-  padding: 24px;
   background: rgb(9 22 38 / 0.8);
+  touch-action: pan-y pinch-zoom; /* Leaves sideways swipes to Testimonials.tsx. */
 }
+
+/* Every quote sits in the same grid cell, so the card fits the longest one. */
+.quotes li {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+  transition: visibility 0s var(--quote-out);
+}
+
+.quotes li[data-active='true'] { visibility: visible; transition-delay: 0s; }
+
+.quote { padding: 24px; }
+
+/* Hidden: fades out in place, then drops down ready to rise again. */
+.quote > * {
+  opacity: 0;
+  filter: blur(var(--quote-blur));
+  translate: 0 var(--quote-rise);
+  transition:
+    opacity var(--quote-out) ease-in,
+    filter var(--quote-out) ease-in,
+    translate 0s var(--quote-out);
+}
+
+/* Showing: waits for the old quote to clear, then the words come in, then the person. */
+[data-active='true'] > .quote > * {
+  --wait: calc(var(--quote-out) * 0.7);
+  opacity: 1;
+  filter: none;
+  translate: none;
+  transition:
+    opacity var(--quote-in) var(--ease) var(--wait),
+    filter var(--quote-in) var(--ease) var(--wait),
+    translate var(--quote-in) var(--ease) var(--wait);
+}
+
+[data-active='true'] > .quote > figcaption { --wait: calc(var(--quote-out) * 0.7 + 0.1s); }
 
 .quote blockquote {
   color: rgb(255 255 255 / 0.56);
@@ -88,6 +117,11 @@
 
 @media (hover: hover) {
   .quote-controls button:hover { background: #1b2030; }
+}
+
+/* No fade for people who have asked their device for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .quotes { --quote-out: 0s; --quote-blur: 0px; --quote-rise: 0px; }
 }
 
 @media (max-width: 720px) {
