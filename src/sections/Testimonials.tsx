@@ -39,17 +39,18 @@ const quotes = [
 ]
 
 export function Testimonials() {
-  const track = useRef<HTMLUListElement>(null)
+  const swipeStart = useRef<number | null>(null)
   const [active, setActive] = useState(0)
 
   function goTo(index: number) {
-    const next = (index + quotes.length) % quotes.length
-    const list = track.current!
-    list.scrollTo({ left: next * list.clientWidth, behavior: 'smooth' })
+    setActive((index + quotes.length) % quotes.length)
   }
 
   return (
-    <section className="testimonials">
+    <section className="testimonials" data-quote={active + 1}>
+      {/* The five blurred lights behind the card. They drift a little with every quote. */}
+      <div className="quote-glows" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+
       <div className="container">
         <SectionHeading
           label="WHAT TEAMS ARE SAYING"
@@ -59,20 +60,27 @@ export function Testimonials() {
         />
       </div>
 
-      {/* A normal scrolling list, so swiping works on phones without extra code. */}
+      {/* The card stays still. All quotes are stacked inside it and only the active one shows.
+          The fade itself is in Testimonials.css. */}
       <ul
-        className="quotes"
-        ref={track}
-        tabIndex={0}
+        className="quotes edge"
         aria-label="Customer quotes"
-        onScroll={(event) => {
-          const list = event.currentTarget
-          setActive(Math.round(list.scrollLeft / list.clientWidth))
+        aria-live="polite"
+        onPointerDown={(event) => {
+          // Swiping is for touch only, so a mouse can still select the text.
+          swipeStart.current = event.pointerType === 'mouse' ? null : event.clientX
         }}
+        onPointerUp={(event) => {
+          if (swipeStart.current === null) return
+          const distance = event.clientX - swipeStart.current
+          swipeStart.current = null
+          if (Math.abs(distance) > 40) goTo(active + (distance < 0 ? 1 : -1))
+        }}
+        onPointerCancel={() => { swipeStart.current = null }}
       >
         {quotes.map((quote, index) => (
-          <li key={index}>
-            <figure className="quote edge">
+          <li key={index} data-active={index === active}>
+            <figure className="quote">
               <blockquote>
                 "{quote.before}<strong>{quote.highlight}</strong>{quote.after}"
               </blockquote>
