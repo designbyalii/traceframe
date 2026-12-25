@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { AlertCircleIcon, CloudAlertIcon, CreditCardNotAcceptIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Button } from '../components/Button'
@@ -59,17 +60,18 @@ export function Hero() {
   return (
     <section className="hero">
       <div className="hero-art" aria-hidden="true">
+        <div className="hero-glow" />
         <div className="dots" />
-        <ScrambleCode className="hero-code hero-code-left" snippets={leftSnippets} delay={1200} />
-        <ScrambleCode className="hero-code hero-code-right" snippets={rightSnippets} delay={3900} />
+        <ScrambleCode className="hero-code hero-code-left" snippets={leftSnippets} delay={2200} />
+        <ScrambleCode className="hero-code hero-code-right" snippets={rightSnippets} delay={4900} />
 
         <div className="hero-window edge">
           <div className="hero-window-bar">
             <i /><i /><i />
             <span>Live Issues</span>
           </div>
-          {issues.map((issue) => (
-            <div className="hero-issue" key={issue.title}>
+          {issues.map((issue, index) => (
+            <div className="hero-issue" key={issue.title} style={{ '--i': index } as CSSProperties}>
               <span className={`issue-icon issue-${issue.color}`}>
                 <HugeiconsIcon icon={issue.icon} size={20} />
               </span>

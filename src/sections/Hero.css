@@ -1,11 +1,10 @@
 .hero {
   position: relative;
-  min-height: 1024px;
+  min-height: 976px;
   overflow: hidden;
   background:
     linear-gradient(transparent 40%, #000 84%),
-    radial-gradient(420px 330px at 50% 330px, #4b4b4e, transparent),
-    radial-gradient(900px 640px at 42% 340px, #1d1e20, transparent),
+    radial-gradient(900px 640px at 42% 292px, #1d1e20, transparent),
     linear-gradient(100deg, #0b0c0e, #06090f 60%, #050a14);
 }
 
@@ -14,8 +13,21 @@
   inset: 0;
 }
 
+/* The soft light behind the card. The gradient and the mask both fade outward,
+   so together they reach zero gently and leave no visible edge. */
+.hero-glow {
+  position: absolute;
+  top: -90px;
+  left: 50%;
+  width: 1240px;
+  height: 760px;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.2), transparent);
+  mask: radial-gradient(closest-side, #000, transparent);
+  translate: -50%;
+}
+
 .hero-art .dots {
-  top: 157px;
+  top: 109px;
   left: 50%;
   width: 530px;
   height: 377px;
@@ -24,7 +36,7 @@
 
 .hero-code {
   position: absolute;
-  top: 298px;
+  top: 250px;
   /* The longest line of code. A fixed width keeps the block still as the text changes. */
   width: 57ch;
   font-size: 11.8px;
@@ -49,7 +61,7 @@
 
 .hero-window {
   position: absolute;
-  top: 246px;
+  top: 198px;
   left: 50%;
   width: min(544px, 100% - var(--gutter) * 2);
   height: 262px;
@@ -61,6 +73,11 @@
   letter-spacing: 0;
   mask: linear-gradient(#000 40%, transparent);
   translate: -50%;
+  animation: hero-window-in 0.9s var(--ease) both;
+}
+
+@keyframes hero-window-in {
+  from { opacity: 0; transform: translateY(48px); }
 }
 
 .hero-window-bar {
@@ -90,6 +107,12 @@
   height: 66.7px;
   padding: 0 20px;
   border-top: 1px solid var(--line);
+  /* --i is the row's place in line: the first waits 0.6s, each next one 0.2s more. */
+  animation: hero-issue-in 0.6s var(--ease) calc(0.6s + var(--i) * 0.2s) both;
+}
+
+@keyframes hero-issue-in {
+  from { opacity: 0; transform: translateY(16px); }
 }
 
 .hero-issue-file { margin-top: 3px; color: #a0a0a0; }
@@ -111,7 +134,7 @@
 
 .hero-copy {
   position: relative;
-  padding-top: 552px;
+  padding-top: 504px;
   text-align: center;
 }
 
@@ -153,11 +176,17 @@
   .hero-art .dots { top: 60px; width: 100%; }
   .hero-code { display: none; }
   .hero-copy { padding-top: 412px; }
-  .hero { background-position: 0 0, 0 -110px, 0 -110px, 0 0; }
+  .hero { background-position: 0 0, 0 -62px, 0 0; }
+  .hero-glow { top: -130px; width: 760px; }
 
   .hero h1 {
     font-size: clamp(38px, 11.4vw, 56px);
     line-height: 1.05;
     text-wrap: balance;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-window,
+  .hero-issue { animation: none; }
 }
