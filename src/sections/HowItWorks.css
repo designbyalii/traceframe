@@ -203,29 +203,33 @@
 
 .popup-slack li:last-child::before { border-bottom-left-radius: 4px; }
 
-@media (min-width: 1100px) and (min-height: 700px) {
-  .how { height: 320vh; }
+/* Tablet and desktop: the section stays pinned while you scroll, and the
+   steps sit on top of each other so one can fade into the next. */
+@media (min-width: 641px) and (min-height: 660px) {
+  .how {
+    --card-height: 640px;
+    --stage-min: 952px;
+    height: 320vh;
+  }
 
+  /* If the content is taller than the screen, the negative top lets the intro
+     scroll away first, then pins with the whole card in view. */
   .how-stage {
     position: sticky;
-    top: 0;
+    top: min(0px, 100vh - var(--stage-min));
     display: grid;
     align-items: center;
-    height: 100vh;
+    height: max(100vh, var(--stage-min));
     padding-block: 0;
   }
 
-  .how-layout {
-    --card-height: clamp(640px, 100vh - 96px, 720px);
-    grid-template-columns: 1fr 8px 614px;
-    gap: 32px;
-  }
-
-  .how-intro { height: var(--card-height); }
+  .how-layout { gap: 24px; }
 
   .how-bars {
     display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
+    height: 8px;
   }
 
   .how-bars button {
@@ -236,10 +240,10 @@
   }
 
   /* Makes the thin bars easier to click without changing how they look. */
-  .how-bars button::after { content: ''; position: absolute; inset: 0 -14px; }
+  .how-bars button::after { content: ''; position: absolute; inset: -14px 0; }
   .how-bars button[aria-current] { background: #dedede; }
 
-  .how-steps { display: block; position: relative; }
+  .how-steps { display: block; position: relative; height: var(--card-height); }
   .how-card { height: var(--card-height); }
 
   .how-step {
@@ -258,6 +262,23 @@
   }
 
   .how-step[data-active='true'] .popup { translate: 0; }
+}
+
+/* Wide enough for the intro and the card to sit side by side. */
+@media (min-width: 1000px) and (min-height: 660px) {
+  .how {
+    --card-height: clamp(640px, 100vh - 96px, 720px);
+    --stage-min: 660px;
+  }
+
+  .how-layout {
+    grid-template-columns: 1fr 8px 614px;
+    gap: 32px;
+  }
+
+  .how-intro { height: var(--card-height); }
+  .how-bars { grid-template-columns: none; height: auto; }
+  .how-bars button::after { inset: 0 -14px; }
 }
 
 @media (max-width: 640px) {

@@ -129,15 +129,25 @@ const steps = [
 
 export function HowItWorks() {
   const section = useRef<HTMLElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
 
-  // On desktop the section is three screens tall and its content sticks in place.
-  // How far you have scrolled through it decides which step is showing.
+  // Where the pinned part begins on the page, and how far you scroll while it is pinned.
+  function measure() {
+    const box = section.current!.getBoundingClientRect()
+    const stageHeight = stage.current!.offsetHeight
+    return {
+      start: window.scrollY + box.top + stageHeight - window.innerHeight,
+      distance: Math.max(box.height - stageHeight, 1),
+    }
+  }
+
+  // On tablet and desktop the section is about three screens tall and its content sticks
+  // in place. How far you have scrolled through it decides which step is showing.
   useEffect(() => {
     function update() {
-      const box = section.current!.getBoundingClientRect()
-      const distance = box.height - window.innerHeight
-      const progress = Math.min(Math.max(-box.top / distance, 0), 0.999)
+      const { start, distance } = measure()
+      const progress = Math.min(Math.max((window.scrollY - start) / distance, 0), 0.999)
       setActive(Math.floor(progress * steps.length))
     }
     update()
@@ -150,14 +160,13 @@ export function HowItWorks() {
   }, [])
 
   function goToStep(index: number) {
-    const box = section.current!.getBoundingClientRect()
-    const distance = box.height - window.innerHeight
-    window.scrollTo({ top: window.scrollY + box.top + (distance * (index + 0.5)) / steps.length })
+    const { start, distance } = measure()
+    window.scrollTo({ top: start + (distance * (index + 0.5)) / steps.length })
   }
 
   return (
     <section className="how" id="how-it-works" ref={section}>
-      <div className="how-stage">
+      <div className="how-stage" ref={stage}>
         <div className="how-layout container">
           <div className="how-intro">
             <div>
