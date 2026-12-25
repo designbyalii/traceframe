@@ -1,16 +1,22 @@
 .hero {
+  /* Moves the card and text together, so they stay centered on tall screens
+     and tuck up closer to the menu on short ones. */
+  --shift: max(-80px, (100svh - 860px) / 2);
   position: relative;
-  min-height: 976px;
+  /* svh is the screen height with the phone's browser bars showing.
+     It is a minimum, so the hero still grows when the content needs more room. */
+  min-height: 100svh;
+  padding-bottom: 40px;
   overflow: hidden;
   background:
     linear-gradient(transparent 40%, #000 84%),
-    radial-gradient(900px 640px at 42% 292px, #1d1e20, transparent),
+    radial-gradient(900px 640px at 42% calc(292px + var(--shift)), #1d1e20, transparent),
     linear-gradient(100deg, #0b0c0e, #06090f 60%, #050a14);
 }
 
 .hero-art {
   position: absolute;
-  inset: 0;
+  inset: var(--shift) 0 0;
 }
 
 /* The soft light behind the card. The gradient and the mask both fade outward,
@@ -134,7 +140,7 @@
 
 .hero-copy {
   position: relative;
-  padding-top: 504px;
+  padding-top: calc(504px + var(--shift));
   text-align: center;
 }
 
@@ -171,11 +177,11 @@
 }
 
 @media (max-width: 720px) {
-  .hero { min-height: 0; padding-bottom: 72px; }
+  .hero { --shift: max(-24px, (100svh - 800px) / 2); }
   .hero-window { top: 120px; }
   .hero-art .dots { top: 60px; width: 100%; }
   .hero-code { display: none; }
-  .hero-copy { padding-top: 412px; }
+  .hero-copy { padding-top: calc(412px + var(--shift)); }
   .hero { background-position: 0 0, 0 -62px, 0 0; }
   .hero-glow { top: -130px; width: 760px; }
 
