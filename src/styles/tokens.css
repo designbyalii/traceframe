@@ -38,7 +38,10 @@
   /* Space and shape */
   --page: 1200px;
   --gutter: 24px;
-  --section-y: 96px;
+  /* The empty space between two sections: 30% of the screen height.
+     Each section adds half of it above and half below its content. */
+  --section-gap: 30svh;
+  --section-y: calc(var(--section-gap) / 2);
   --radius: 12px;
   --radius-card: 24px;
 
@@ -48,6 +51,5 @@
 @media (max-width: 720px) {
   :root {
     --gutter: 20px;
-    --section-y: 72px;
   }
 }

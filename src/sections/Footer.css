@@ -2,7 +2,7 @@
   display: flex;
   justify-content: space-between;
   gap: 48px;
-  padding-bottom: var(--section-y);
+  padding-block: var(--section-y) 96px;
 }
 
 .footer-brand {
@@ -38,6 +38,6 @@
 }
 
 @media (max-width: 860px) {
-  .site-footer { flex-direction: column; }
+  .site-footer { flex-direction: column; padding-bottom: 72px; }
   .site-footer nav { grid-template-columns: 1fr 1fr; }
 }

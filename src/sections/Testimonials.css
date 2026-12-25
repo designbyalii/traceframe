@@ -1,11 +1,12 @@
 .testimonials {
-  padding-block: var(--section-y) 151px;
+  padding-block: var(--section-y);
   background:
-    radial-gradient(300px 230px at calc(50% - 90px) 390px, rgb(0 104 104 / 0.95), transparent),
-    radial-gradient(330px 260px at calc(50% - 230px) 470px, rgb(0 84 128 / 0.85), transparent),
-    radial-gradient(330px 300px at calc(50% + 260px) 440px, rgb(0 64 138 / 0.9), transparent),
-    radial-gradient(360px 270px at calc(50% + 300px) 580px, rgb(0 0 112 / 0.85), transparent),
-    radial-gradient(420px 260px at 50% 600px, rgb(0 34 92 / 0.9), transparent);
+    linear-gradient(transparent calc(100% - 160px), #000), /* Fades the glow out before the section ends. */
+    radial-gradient(300px 230px at calc(50% - 90px) calc(var(--section-y) + 294px), rgb(0 104 104 / 0.95), transparent),
+    radial-gradient(330px 260px at calc(50% - 230px) calc(var(--section-y) + 374px), rgb(0 84 128 / 0.85), transparent),
+    radial-gradient(330px 300px at calc(50% + 260px) calc(var(--section-y) + 344px), rgb(0 64 138 / 0.9), transparent),
+    radial-gradient(360px 270px at calc(50% + 300px) calc(var(--section-y) + 484px), rgb(0 0 112 / 0.85), transparent),
+    radial-gradient(420px 260px at 50% calc(var(--section-y) + 504px), rgb(0 34 92 / 0.9), transparent);
 }
 
 .quotes {
@@ -91,7 +92,6 @@
 
 @media (max-width: 720px) {
   .testimonials {
-    padding-bottom: 112px;
     background:
       radial-gradient(60% 26% at 26% 46%, rgb(0 96 104 / 0.9), transparent),
       radial-gradient(64% 30% at 80% 54%, rgb(0 62 138 / 0.9), transparent),

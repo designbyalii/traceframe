@@ -1,5 +1,5 @@
 .cta {
-  padding-block: var(--section-y) 64px;
+  padding-block: var(--section-y);
   overflow: hidden;
   background: radial-gradient(480px 340px at 54% 52%, #0b1c22, transparent);
 }

@@ -1,7 +1,7 @@
 /* The rainbow light along the bottom edge is a sideways color ramp,
    faded out toward the top with a second gradient laid over it. */
 .pricing {
-  padding-block: var(--section-y) 84px;
+  padding-block: var(--section-y);
   background:
     radial-gradient(60% 200px at 50% 100%, transparent, #000),
     linear-gradient(#000 calc(100% - 200px), rgb(0 0 0 / 0.25)),
