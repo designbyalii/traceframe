@@ -5,8 +5,8 @@ import { PixelAvatar } from '../components/PixelAvatar'
 import { SectionHeading } from '../components/SectionHeading'
 import './Testimonials.css'
 
-// The first quote is from the design. The other three are PLACEHOLDERS:
-// the design shows four dots but only one quote. Replace them with your own copy.
+// The first quote is from the design. The other three are invented samples:
+// the design shows four dots but only one quote. All people and companies are fictional.
 const quotes = [
   {
     before: 'We replaced two tools with Traceframe and ',
@@ -16,24 +16,24 @@ const quotes = [
     pixels: 'opwppwwp ppwggwpp gowwwwwp bwppopgo bwoopwwg ooowwggw oowoowoo oooppwpo',
   },
   {
-    before: 'Placeholder quote. Say what changed for this team, then ',
-    highlight: 'highlight the one result that matters.',
-    after: ' Close with a small, specific detail.',
-    name: 'Placeholder name', role: 'Role', company: 'Company',
+    before: 'Our alerts used to be pure noise. Now ',
+    highlight: 'every page we get is worth waking up for.',
+    after: ' I slept through my last three on-call weeks.',
+    name: 'Marcus Oyelaran', role: 'Engineering Manager', company: 'Tidewell',
     pixels: 'ggwwbbwg gwwbbwwg wwoobbww wooggoow bbggggbb bwwoowwb wwoooowg gwwbbwwg',
   },
   {
-    before: 'Placeholder quote. Three lines is the longest that fits, so ',
-    highlight: 'keep the key phrase short',
-    after: ' and let the rest of the sentence support it.',
-    name: 'Placeholder name', role: 'Role', company: 'Company',
+    before: 'A bad deploy went out on a Friday, and ',
+    highlight: 'we found the exact line in four minutes.',
+    after: ' Before Traceframe, that was a lost weekend.',
+    name: 'Elena Sorvik', role: 'Backend Lead', company: 'Parcelry',
     pixels: 'bbppwwbb bpwwppwb pwwoowwp pwooggwp wwggoowb bpwwwwpb bbwppwbb pbbwwbbp',
   },
   {
-    before: 'Placeholder quote. This last one could cover on-call, ',
-    highlight: 'because that is the pain you lead with',
-    after: ' in the section title above.',
-    name: 'Placeholder name', role: 'Role', company: 'Company',
+    before: 'Setup took one coffee break. By lunch ',
+    highlight: 'we had fixed a bug customers had hit for months,',
+    after: ' and nobody had ever reported it to us.',
+    name: 'Jonah Adeyemi', role: 'Founding Engineer', company: 'Loomstack',
     pixels: 'oowwggoo owppwwgo wppoopww wpoggopw ggwoowgg owwppwwo oowwwwoo goowwoog',
   },
 ]
