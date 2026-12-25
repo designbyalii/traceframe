@@ -1,10 +1,11 @@
-/* The rainbow light along the bottom edge is a sideways color ramp,
-   faded out toward the top with a second gradient laid over it. */
+/* The rainbow light under the cards is a sideways color ramp. The gradients laid
+   over it fade it to black above and below, so it has no hard edge. */
 .pricing {
-  padding-block: var(--section-y) 84px;
+  --light: calc(100% - var(--section-y) * 0.75); /* Where the light is brightest. */
+  padding-block: var(--section-y);
   background:
-    radial-gradient(60% 200px at 50% 100%, transparent, #000),
-    linear-gradient(#000 calc(100% - 200px), rgb(0 0 0 / 0.25)),
+    radial-gradient(60% 200px at 50% var(--light), transparent, #000),
+    linear-gradient(#000 calc(var(--light) - 200px), rgb(0 0 0 / 0.25) var(--light), rgb(0 0 0 / 0.8) calc(100% - var(--section-y) * 0.3), #000),
     linear-gradient(90deg, #000 4%, #03224a 20%, #0a5560 38%, #6d6a45 54%, #b98a3c 68%, #a6440c 80%, #2a0a02 94%, #000);
 }
 

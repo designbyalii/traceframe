@@ -1,7 +1,8 @@
 .how { position: relative; }
 
 .how-stage {
-  padding-block: var(--section-y);
+  /* The hero fills the screen and adds no gap of its own, so the full gap goes here. */
+  padding-block: var(--section-gap) var(--section-y);
   overflow: clip;
 }
 
@@ -209,7 +210,12 @@
   .how {
     --card-height: 640px;
     --stage-min: 952px;
+    --content-height: 896px;
+    /* The pinned stage already has empty room above and below its content.
+       Taking that off keeps the visible gap the same as everywhere else. */
+    --room: calc((max(100vh, var(--stage-min)) - var(--content-height)) / 2);
     height: 320vh;
+    margin-block: calc(var(--section-gap) - var(--room)) calc(var(--section-y) - var(--room));
   }
 
   /* If the content is taller than the screen, the negative top lets the intro
@@ -269,6 +275,7 @@
   .how {
     --card-height: clamp(640px, 100vh - 96px, 720px);
     --stage-min: 660px;
+    --content-height: var(--card-height);
   }
 
   .how-layout {
