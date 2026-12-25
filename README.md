@@ -35,6 +35,6 @@ You need [Node.js](https://nodejs.org) 22 or newer.
 
 ## Still to do
 
-- Three of the four quotes in `Testimonials.tsx` are placeholders. The design has one.
+- Three of the four quotes in `Testimonials.tsx` are invented samples. Replace them with real ones if Traceframe becomes a real product.
 - Links to pages that don't exist yet (Sign In, Changelog, About and so on) go to the top of the page.
 - The colored glows are CSS gradients that approximate the photos in Figma.
