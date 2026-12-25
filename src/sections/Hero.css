@@ -25,9 +25,13 @@
 .hero-code {
   position: absolute;
   top: 298px;
+  /* The longest line of code. A fixed width keeps the block still as the text changes. */
+  width: 57ch;
   font-size: 11.8px;
   line-height: 16px;
   letter-spacing: 0;
+  /* Stops pairs like => from joining into one symbol mid-scramble. */
+  font-variant-ligatures: none;
   color: #6b6b6b;
   opacity: 0.6;
 }

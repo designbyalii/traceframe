@@ -32,6 +32,7 @@ You need [Node.js](https://nodejs.org) 22 or newer.
 1. In `tokens.css`, change `--green` and see where it shows up.
 2. In `Pricing.tsx`, change a price.
 3. In `Stats.css`, change `6s` to `3s` in `stats-fill 6s` and watch the stats move faster.
+4. In `ScrambleCode.tsx`, change `hold` and `scribble` to pace the code beside the hero card.
 
 ## Still to do
 
