@@ -1,7 +1,7 @@
 .stats {
-  /* Full width, so the glow is only cut off at the edge of the screen. */
-  padding: var(--section-y) max(var(--gutter), (100% - 1156px) / 2);
-  overflow-x: clip;
+  width: min(100% - var(--gutter) * 2, 1156px);
+  margin-inline: auto;
+  padding-block: var(--section-y);
 }
 
 .stats-tiles {
@@ -12,21 +12,13 @@
 
 .tile {
   --delay: calc(var(--i) * 24ms); /* The gap between one tile and the next. */
-  position: relative;
   aspect-ratio: 1;
-}
-
-/* The face is see-through white, so the glow of green neighbors shows through it. */
-.tile span {
-  display: block;
-  z-index: 1;
-  height: 100%;
   border-radius: 25%;
-  background: radial-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.04) 75%);
+  background: radial-gradient(#1f1f1f, #0a0a0a 75%);
   opacity: 0;
 }
 
-.stats-tiles[data-entered='true'] .tile span { animation: tile-in 0.5s var(--ease) var(--delay) both; }
+.stats-tiles[data-entered='true'] .tile { animation: tile-in 0.5s var(--ease) var(--delay) both; }
 
 @keyframes tile-in {
   from { opacity: 0; transform: translateY(12px) scale(0.8); }
@@ -34,30 +26,17 @@
 }
 
 /* Gradients can't be animated, so the green sits on top and fades in. */
-.tile::before,
-.tile span::after {
+.tile::after {
   content: '';
   position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(#13491f, #07170b 75%);
   opacity: 0;
   transition: opacity 0.6s var(--delay);
 }
 
-/* The glow around a green tile. It sits behind every face. */
-.tile::before {
-  inset: -70%;
-  background: radial-gradient(closest-side, rgb(48 209 88 / 0.2), rgb(48 209 88 / 0.13) 35%, rgb(48 209 88 / 0.04) 70%, transparent);
-  pointer-events: none;
-}
-
-.tile span::after {
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(#3df06c, #1c9c41 45%, #0b4a1e 85%);
-  box-shadow: inset 0 0 12px rgb(125 255 160 / 0.35);
-}
-
-.tile[data-on='true']::before,
-.tile[data-on='true'] span::after { opacity: 1; }
+.tile[data-on='true']::after { opacity: 1; }
 
 .stats-list {
   display: grid;

@@ -37,17 +37,15 @@ export function Stats() {
     return () => observer.disconnect()
   }, [])
 
-  // 82% of 60 tiles is 49 green ones, so the first 11 stay gray.
-  const grayTiles = tileCount - Math.round((stats[active].value / 100) * tileCount)
+  // 82% of 60 tiles is 49 green ones, so the last 11 stay gray.
+  const greenTiles = Math.round((stats[active].value / 100) * tileCount)
 
   return (
     <section className="stats" ref={section} data-playing={visible}>
       <div className="stats-tiles" ref={tiles} data-entered={entered} aria-hidden="true">
         {Array.from({ length: tileCount }, (_, index) => (
           // --i is the tile's place in line. The CSS turns it into a delay.
-          <div key={index} className="tile" data-on={entered && index >= grayTiles} style={{ '--i': index } as CSSProperties}>
-            <span className="edge" />
-          </div>
+          <span key={index} className="edge tile" data-on={entered && index < greenTiles} style={{ '--i': index } as CSSProperties} />
         ))}
       </div>
 
