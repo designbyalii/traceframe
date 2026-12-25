@@ -47,7 +47,10 @@ export function Testimonials() {
   }
 
   return (
-    <section className="testimonials">
+    <section className="testimonials" data-quote={active + 1}>
+      {/* The five blurred lights behind the card. They drift a little with every quote. */}
+      <div className="quote-glows" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+
       <div className="container">
         <SectionHeading
           label="WHAT TEAMS ARE SAYING"

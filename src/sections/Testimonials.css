@@ -1,12 +1,54 @@
 .testimonials {
+  /* Fine-tune the drifting lights here. */
+  --glow-drift: 70px;  /* How far the lights move between quotes. */
+  --glow-time: 1.6s;   /* How long they take to settle. */
+
+  position: relative;
+  isolation: isolate; /* Keeps the lights behind this section's text, but in front of the page. */
   padding-block: var(--section-y);
-  background:
-    linear-gradient(transparent calc(100% - 160px), #000), /* Fades the glow out before the section ends. */
-    radial-gradient(300px 230px at calc(50% - 90px) calc(var(--section-y) + 294px), rgb(0 104 104 / 0.95), transparent),
-    radial-gradient(330px 260px at calc(50% - 230px) calc(var(--section-y) + 374px), rgb(0 84 128 / 0.85), transparent),
-    radial-gradient(330px 300px at calc(50% + 260px) calc(var(--section-y) + 344px), rgb(0 64 138 / 0.9), transparent),
-    radial-gradient(360px 270px at calc(50% + 300px) calc(var(--section-y) + 484px), rgb(0 0 112 / 0.85), transparent),
-    radial-gradient(420px 260px at 50% calc(var(--section-y) + 504px), rgb(0 34 92 / 0.9), transparent);
+}
+
+/* Where the lights head for each quote: --x is sideways, --y is up and down. */
+.testimonials { --x: 0; --y: 0; }
+.testimonials[data-quote='2'] { --x: 1; --y: -0.6; }
+.testimonials[data-quote='3'] { --x: 0.2; --y: 0.8; }
+.testimonials[data-quote='4'] { --x: -1; --y: 0.1; }
+
+.quote-glows {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* One light. --left and --top place its center, --w and --h are its size.
+   --pull makes each one move by its own amount, and a minus sends it the other way. */
+.quote-glows i {
+  position: absolute;
+  left: calc(var(--left) - var(--w) / 2);
+  top: calc(var(--top) - var(--h) / 2);
+  width: var(--w);
+  height: var(--h);
+  background: radial-gradient(closest-side, var(--color), transparent);
+  translate: calc(var(--x) * var(--pull) * var(--glow-drift)) calc(var(--y) * var(--pull) * var(--glow-drift));
+  transition: translate var(--glow-time) var(--ease);
+}
+
+/* From back to front. */
+.quote-glows i:nth-child(1) { --left: 50%; --top: calc(var(--section-y) + 504px); --w: 840px; --h: 520px; --color: rgb(0 34 92 / 0.9); --pull: 0.4; }
+.quote-glows i:nth-child(2) { --left: calc(50% + 300px); --top: calc(var(--section-y) + 484px); --w: 720px; --h: 540px; --color: rgb(0 0 112 / 0.85); --pull: 0.7; }
+.quote-glows i:nth-child(3) { --left: calc(50% + 260px); --top: calc(var(--section-y) + 344px); --w: 660px; --h: 600px; --color: rgb(0 64 138 / 0.9); --pull: -1; }
+.quote-glows i:nth-child(4) { --left: calc(50% - 230px); --top: calc(var(--section-y) + 374px); --w: 660px; --h: 520px; --color: rgb(0 84 128 / 0.85); --pull: -0.6; }
+.quote-glows i:nth-child(5) { --left: calc(50% - 90px); --top: calc(var(--section-y) + 294px); --w: 600px; --h: 460px; --color: rgb(0 104 104 / 0.95); --pull: 1.2; }
+
+/* Fades the lights out before the section ends. */
+.quote-glows::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 160px;
+  background: linear-gradient(transparent, #000);
 }
 
 .quotes {
@@ -119,19 +161,21 @@
   .quote-controls button:hover { background: #1b2030; }
 }
 
-/* No fade for people who have asked their device for less motion. */
-@media (prefers-reduced-motion: reduce) {
-  .quotes { --quote-out: 0s; --quote-blur: 0px; --quote-rise: 0px; }
-}
-
 @media (max-width: 720px) {
-  .testimonials {
-    background:
-      radial-gradient(60% 26% at 26% 46%, rgb(0 96 104 / 0.9), transparent),
-      radial-gradient(64% 30% at 80% 54%, rgb(0 62 138 / 0.9), transparent),
-      radial-gradient(70% 28% at 56% 66%, rgb(0 10 104 / 0.8), transparent);
-  }
+  .testimonials { --glow-drift: 40px; }
+
+  /* Three lights are enough on a small screen. */
+  .quote-glows i:nth-child(1), .quote-glows i:nth-child(4), .quote-glows::after { display: none; }
+  .quote-glows i:nth-child(2) { --left: 56%; --top: 66%; --w: 140%; --h: 56%; --color: rgb(0 10 104 / 0.8); }
+  .quote-glows i:nth-child(3) { --left: 80%; --top: 54%; --w: 128%; --h: 60%; --color: rgb(0 62 138 / 0.9); }
+  .quote-glows i:nth-child(5) { --left: 26%; --top: 46%; --w: 120%; --h: 52%; --color: rgb(0 96 104 / 0.9); }
 
   .quotes { margin-block: 56px 40px; }
   .quote blockquote { font-size: 20px; line-height: 28px; }
+}
+
+/* No fade or drift for people who have asked their device for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .testimonials { --glow-drift: 0px; }
+  .quotes { --quote-out: 0s; --quote-blur: 0px; --quote-rise: 0px; }
 }
