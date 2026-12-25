@@ -1,0 +1,60 @@
+.cta {
+  padding-block: var(--section-y) 64px;
+  overflow: hidden;
+  background: radial-gradient(480px 340px at 54% 52%, #0b1c22, transparent);
+}
+
+.cta-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 400px;
+  padding: 65px 24px 40px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(34% 34% at 70% 0, rgb(44 84 140 / 0.95), transparent),
+    radial-gradient(50% 58% at 56% 0, rgb(38 34 104 / 0.95), transparent),
+    radial-gradient(36% 50% at 14% 0, rgb(36 20 52 / 0.9), transparent),
+    linear-gradient(#0c0c10, #0a0b0b);
+  background-origin: border-box;
+  text-align: center;
+}
+
+.cta-texture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: rgb(255 255 255 / 0.13);
+  font-size: 9px;
+  line-height: 15px;
+  letter-spacing: 5px;
+  mask: linear-gradient(90deg, #000 12%, transparent 38%, transparent 62%, #000 88%);
+}
+
+.cta-card > :not(.cta-texture) { position: relative; }
+
+.cta-logo {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border: 1px solid rgb(110 140 230 / 0.65);
+  border-radius: 20px;
+  background: #050507;
+  box-shadow: inset 0 -8px 14px rgb(64 92 210 / 0.5), inset 0 0 8px rgb(90 110 200 / 0.3);
+  color: #e6e6e6;
+}
+
+.cta h2 {
+  margin: 32px 0 16px;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 31px;
+  letter-spacing: -0.04em;
+}
+
+.cta-card > p { max-width: 253px; color: #a8a8a8; font-weight: 300; }
+.cta-actions { display: flex; gap: 12px; margin-top: 24px; }

@@ -1,0 +1,159 @@
+.hero {
+  position: relative;
+  min-height: 1024px;
+  overflow: hidden;
+  background:
+    linear-gradient(transparent 40%, #000 84%),
+    radial-gradient(420px 330px at 50% 330px, #4b4b4e, transparent),
+    radial-gradient(900px 640px at 42% 340px, #1d1e20, transparent),
+    linear-gradient(100deg, #0b0c0e, #06090f 60%, #050a14);
+}
+
+.hero-art {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-art .dots {
+  top: 157px;
+  left: 50%;
+  width: 530px;
+  height: 377px;
+  translate: -50%;
+}
+
+.hero-code {
+  position: absolute;
+  top: 298px;
+  font-size: 11.8px;
+  line-height: 16px;
+  letter-spacing: 0;
+  color: #6b6b6b;
+  opacity: 0.6;
+}
+
+/* Placed from the center line so they stay beside the card on any screen width. */
+.hero-code-right {
+  left: calc(50% + 322px);
+  mask: linear-gradient(90deg, #000, transparent 210px);
+}
+
+.hero-code-left {
+  right: calc(50% + 320px);
+  mask: linear-gradient(270deg, #000, transparent 260px);
+}
+
+.hero-window {
+  position: absolute;
+  top: 246px;
+  left: 50%;
+  width: min(544px, 100% - var(--gutter) * 2);
+  height: 262px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgb(26 26 27 / 0.72);
+  color: #d6d6d6;
+  font: 400 11.8px/15px var(--font-mono);
+  letter-spacing: 0;
+  mask: linear-gradient(#000 40%, transparent);
+  translate: -50%;
+}
+
+.hero-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 55px;
+  padding: 0 20px;
+}
+
+.hero-window-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #444;
+}
+
+.hero-window-bar span {
+  margin-left: auto;
+  color: var(--green);
+}
+
+.hero-issue {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 66.7px;
+  padding: 0 20px;
+  border-top: 1px solid var(--line);
+}
+
+.hero-issue-file { margin-top: 3px; color: #a0a0a0; }
+.hero-issue .issue-meta { margin-left: auto; }
+
+.issue-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  color: #fff;
+}
+
+.issue-red { background: linear-gradient(#ff7a7c, #e8383c); }
+.issue-yellow { background: linear-gradient(#c2a416, #8d7500); }
+.issue-blue { background: linear-gradient(#3f8fc4, #1f6ea6); }
+
+.hero-copy {
+  position: relative;
+  padding-top: 552px;
+  text-align: center;
+}
+
+.hero h1 {
+  max-width: 807px;
+  margin-inline: auto;
+  background: linear-gradient(#fff 25%, #cfcfcf 85%);
+  background-clip: text;
+  color: transparent;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 67px;
+  letter-spacing: -0.032em;
+  /* Room for the tail of the "y", which the text gradient would cut off. */
+  padding-bottom: 8px;
+}
+
+.hero h1 em {
+  background: linear-gradient(#ff4f4b 10%, #ff9c9a);
+  background-clip: text;
+  font-style: normal;
+}
+
+.hero-copy > p {
+  max-width: 489px;
+  margin: 16px auto 0;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 720px) {
+  .hero { min-height: 0; padding-bottom: 72px; }
+  .hero-window { top: 120px; }
+  .hero-art .dots { top: 60px; width: 100%; }
+  .hero-code { display: none; }
+  .hero-copy { padding-top: 412px; }
+  .hero { background-position: 0 0, 0 -110px, 0 -110px, 0 0; }
+
+  .hero h1 {
+    font-size: clamp(38px, 11.4vw, 56px);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+}

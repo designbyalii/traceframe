@@ -1,0 +1,102 @@
+/* The rainbow light along the bottom edge is a sideways color ramp,
+   faded out toward the top with a second gradient laid over it. */
+.pricing {
+  padding-block: var(--section-y) 84px;
+  background:
+    radial-gradient(60% 200px at 50% 100%, transparent, #000),
+    linear-gradient(#000 calc(100% - 200px), rgb(0 0 0 / 0.25)),
+    linear-gradient(90deg, #000 4%, #03224a 20%, #0a5560 38%, #6d6a45 54%, #b98a3c 68%, #a6440c 80%, #2a0a02 94%, #000);
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  align-items: center;
+  margin-top: 100px;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+  padding: 32px;
+  border-radius: var(--radius-card);
+  background: rgb(18 18 18 / 0.92);
+}
+
+.plan-popular {
+  min-height: 512px;
+  border: 1px solid rgb(120 190 185 / 0.22);
+  padding: 31px;
+  background:
+    linear-gradient(rgb(8 10 14 / 0.35), rgb(8 10 14 / 0.3)),
+    radial-gradient(45% 26% at 42% 82%, rgb(124 108 40 / 0.85), transparent),
+    radial-gradient(55% 34% at 42% 56%, rgb(16 98 104 / 0.9), transparent),
+    radial-gradient(46% 38% at 56% 20%, rgb(12 44 128 / 0.95), transparent),
+    linear-gradient(115deg, #0b0f12 20%, #10262a 50%, #0c0f10 80%);
+}
+
+.plan-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 21px;
+}
+
+.plan-name h3 { font-size: 16px; font-weight: 500; line-height: 21px; }
+
+.plan-name span {
+  padding: 2px 8px;
+  border-radius: 11px;
+  background: linear-gradient(100deg, #fff, #bdbdbd 50%, #f4f4f4);
+  color: #1a1a1a;
+}
+
+.plan-price {
+  margin: 16px 0;
+  font-size: 34px;
+  line-height: 42px;
+  letter-spacing: -0.03em;
+}
+
+.plan-price span {
+  margin-left: 4px;
+  color: #a6a6a6;
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.plan-text { max-width: 236px; color: #b4b4b4; font-weight: 300; }
+.plan-popular .plan-text { max-width: 263px; }
+
+.plan ul {
+  display: grid;
+  gap: 12px;
+  margin: 40px 0 32px;
+  color: #c6c6c6;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 21px;
+  letter-spacing: -0.005em;
+}
+
+.plan li { display: flex; gap: 8px; }
+.plan li svg { flex: none; margin-top: 2.5px; }
+.plan .button { margin-top: auto; }
+
+@media (max-width: 1080px) {
+  .plans {
+    grid-template-columns: minmax(0, 480px);
+    justify-content: center;
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .plan, .plan-popular { min-height: 0; }
+}
+
+@media (max-width: 480px) {
+  .plan, .plan-popular { padding: 24px 20px; }
+}

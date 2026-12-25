@@ -1,0 +1,273 @@
+.how { position: relative; }
+
+.how-stage {
+  padding-block: var(--section-y);
+  overflow: clip;
+}
+
+.how-layout { display: grid; gap: 40px; }
+
+.how-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.how-intro > div { max-width: 437px; }
+
+.how-intro h2 {
+  margin: 20px 0 16px;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 31px;
+  letter-spacing: -0.025em;
+}
+
+.how-bars { display: none; }
+
+.how-steps {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-step { position: relative; }
+
+/* Soft blue light behind each card. It sits in a different place per step. */
+.how-glow {
+  position: absolute;
+  inset: -120px;
+  background:
+    radial-gradient(38% 40% at 82% 44%, rgb(32 88 132 / 0.8), transparent),
+    radial-gradient(50% 50% at 48% 55%, rgb(4 28 92 / 0.85), transparent);
+}
+
+.how-step:nth-child(2) .how-glow {
+  background:
+    radial-gradient(30% 34% at 84% 62%, rgb(14 78 132 / 0.85), transparent),
+    radial-gradient(50% 50% at 46% 50%, rgb(3 26 92 / 0.85), transparent);
+}
+
+.how-step:nth-child(3) .how-glow {
+  background:
+    radial-gradient(28% 36% at 85% 56%, rgb(20 82 132 / 0.85), transparent),
+    radial-gradient(50% 50% at 50% 46%, rgb(4 30 96 / 0.85), transparent);
+}
+
+.how-card {
+  position: relative;
+  height: 660px;
+  padding: 24px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.62) 45%, rgb(0 0 0 / 0.88));
+}
+
+.how-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.how-name span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: linear-gradient(#fff, #dcdcdc);
+  color: #111;
+}
+
+.how-card h3 {
+  margin: 16px 0 12px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.how-card > .muted { max-width: 560px; }
+
+.how-picture {
+  position: absolute;
+  inset: 213px 0 0;
+}
+
+.how-window {
+  position: absolute;
+  top: 30px;
+  left: 245px;
+  width: 652px;
+  height: 444px;
+  border-radius: 0;
+  background: linear-gradient(rgb(24 26 30 / 0.9), rgb(8 12 18 / 0.5));
+  mask: linear-gradient(#000 40%, transparent 96%);
+}
+
+.how-window pre {
+  margin-top: 66px;
+  padding: 24px;
+  border-top: 1px solid var(--line);
+  color: #8a8a8a;
+}
+
+.popup {
+  position: absolute;
+  top: 0;
+  left: 84px;
+  width: 448px;
+  overflow: hidden;
+  background: linear-gradient(#1b1b1c, #111112);
+  box-shadow: 0 24px 48px rgb(0 0 0 / 0.45);
+}
+
+.popup-head {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  place-items: center;
+  align-content: center;
+  height: 66px;
+}
+
+.popup-head svg { position: absolute; right: 18px; }
+.popup-alert { color: var(--red); }
+
+.popup-snippet,
+.popup-trace {
+  padding: 24px;
+  border-block: 1px solid var(--line);
+  font: inherit;
+}
+
+.popup-snippet { color: var(--green); }
+
+.popup-foot { padding: 24px; text-align: center; }
+.popup-foot p { max-width: 334px; margin-inline: auto; }
+
+.popup-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+.popup-actions .button-secondary { color: #a8a8a8; }
+
+.popup-error { background: linear-gradient(#1a1a1c, #0c0d10); }
+.popup-error .popup-head { height: 92px; }
+.popup-trace { padding-block: 43px; }
+
+.popup-issue {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+}
+
+.popup-issue .issue-icon { width: 48px; height: 48px; }
+.popup-issue .issue-meta { margin-left: auto; }
+.popup-file { margin-top: 4px; color: #a0a0a0; }
+
+.popup-slack { top: -10px; padding: 24px; background: linear-gradient(#18181a, #0b0c0f); }
+
+.popup-slack-head { display: flex; gap: 16px; align-items: center; }
+.popup-slack-head > span:last-child { margin: -14px 0 0 auto; color: var(--yellow); }
+
+.popup-slack ul { margin: 0 0 24px 24px; padding-top: 24px; }
+
+/* The tree lines: a vertical line on each row plus a short branch. */
+.popup-slack li {
+  position: relative;
+  padding: 0 0 15px 20px;
+}
+
+.popup-slack li:last-child { padding-bottom: 0; }
+.popup-slack li span { color: #9a9a9a; }
+
+.popup-slack li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 9px);
+  width: 10px;
+  height: 33px;
+  border: solid rgb(255 255 255 / 0.2);
+  border-width: 0 0 1px 1px;
+}
+
+.popup-slack li:last-child::before { border-bottom-left-radius: 4px; }
+
+@media (min-width: 1100px) and (min-height: 700px) {
+  .how { height: 320vh; }
+
+  .how-stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    align-items: center;
+    height: 100vh;
+    padding-block: 0;
+  }
+
+  .how-layout {
+    --card-height: clamp(640px, 100vh - 96px, 720px);
+    grid-template-columns: 1fr 8px 614px;
+    gap: 32px;
+  }
+
+  .how-intro { height: var(--card-height); }
+
+  .how-bars {
+    display: grid;
+    gap: 8px;
+  }
+
+  .how-bars button {
+    position: relative;
+    border-radius: 4px;
+    background: #171717;
+    transition: background 0.4s;
+  }
+
+  /* Makes the thin bars easier to click without changing how they look. */
+  .how-bars button::after { content: ''; position: absolute; inset: 0 -14px; }
+  .how-bars button[aria-current] { background: #dedede; }
+
+  .how-steps { display: block; position: relative; }
+  .how-card { height: var(--card-height); }
+
+  .how-step {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.45s, visibility 0.45s;
+  }
+
+  .how-step[data-active='true'] { visibility: visible; opacity: 1; }
+
+  .how-step .popup {
+    translate: 0 24px;
+    transition: translate 0.7s var(--ease);
+  }
+
+  .how-step[data-active='true'] .popup { translate: 0; }
+}
+
+@media (max-width: 640px) {
+  .how-glow { inset: -40px; }
+  .how-card { display: flex; flex-direction: column; height: auto; padding: 20px; }
+  .how-picture { position: relative; inset: auto; margin: 28px -20px -20px; padding: 0 16px 28px; }
+  .how-window { left: 30%; }
+  .popup { position: relative; top: 0; left: 0; width: 100%; font-size: 12px; }
+  .popup-snippet, .popup-foot, .popup-slack { padding: 18px 16px; }
+  .popup-trace { padding: 28px 16px; }
+  .popup-issue { gap: 10px; padding: 16px; }
+  .popup-actions .button { padding-inline: 8px; font-size: 15px; }
+}

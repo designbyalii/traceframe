@@ -1,0 +1,29 @@
+.service-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 96px;
+  padding: 24px;
+  background: rgb(14 14 16 / 0.72);
+  box-shadow: 0 6px 12px rgb(0 0 0 / 0.25);
+}
+
+.service-card > div { flex: 1; min-width: 0; }
+
+.service-card p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+
+.service-detail { margin-top: 4px; color: #9a9a9a; }
+.service-red .service-status { color: var(--red); }
+.service-orange .service-status { color: var(--orange); }
+.service-yellow .service-status { color: var(--yellow); }
+.service-green .service-status { color: var(--green); }
+
+.service-green {
+  --edge: rgb(140 200 155 / 0.6);
+  background: linear-gradient(rgb(16 32 20 / 0.85), rgb(12 18 20 / 0.8));
+}
