@@ -1,0 +1,12 @@
+.issue-meta {
+  display: grid;
+  flex: none;
+  gap: 3px;
+  color: #a0a0a0;
+}
+
+.issue-meta span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}

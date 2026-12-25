@@ -1,0 +1,94 @@
+/* Base styles and the few pieces shared by every section. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--bg);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.4 var(--font-sans);
+  letter-spacing: 0.008em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, dl, dd, figure, blockquote, pre {
+  margin: 0;
+  padding: 0;
+}
+
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img, svg { display: block; }
+pre, code { font-family: var(--font-mono); }
+
+:focus-visible {
+  outline: 2px solid #6ea8ff;
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - var(--gutter) * 2, var(--page));
+  margin-inline: auto;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0;
+}
+
+.muted { color: var(--text-muted); font-weight: 300; letter-spacing: 0.017em; }
+
+/* A card whose border is bright at the top and fades out going down.
+   CSS has no gradient border with rounded corners, so ::before draws one:
+   a gradient fills the box, then the mask cuts out everything but the edge. */
+.edge {
+  position: relative;
+  border-radius: var(--radius-card);
+}
+
+.edge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(var(--edge, var(--line-strong)), transparent 85%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* The faint dot grid behind the illustrations. */
+.dots {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(rgb(255 255 255 / 0.13) 1px, transparent 1.4px) 0 0 / 9px 9px;
+  mask: radial-gradient(closest-side, #000, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,103 @@
+.testimonials {
+  padding-block: var(--section-y) 151px;
+  background:
+    radial-gradient(300px 230px at calc(50% - 90px) 390px, rgb(0 104 104 / 0.95), transparent),
+    radial-gradient(330px 260px at calc(50% - 230px) 470px, rgb(0 84 128 / 0.85), transparent),
+    radial-gradient(330px 300px at calc(50% + 260px) 440px, rgb(0 64 138 / 0.9), transparent),
+    radial-gradient(360px 270px at calc(50% + 300px) 580px, rgb(0 0 112 / 0.85), transparent),
+    radial-gradient(420px 260px at 50% 600px, rgb(0 34 92 / 0.9), transparent);
+}
+
+.quotes {
+  display: flex;
+  width: min(100% - var(--gutter) * 2, 658px);
+  margin: 128px auto 64px;
+  overflow-x: auto;
+  border-radius: var(--radius-card);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.quotes li {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.quote {
+  height: 100%;
+  padding: 24px;
+  background: rgb(9 22 38 / 0.8);
+}
+
+.quote blockquote {
+  color: rgb(255 255 255 / 0.56);
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 32px;
+}
+
+.quote strong { color: #fff; font-weight: 400; }
+
+.quote figcaption {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.quote-role { margin-top: 2px; color: rgb(255 255 255 / 0.56); font-weight: 300; }
+
+.quote-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px 8px;
+  width: 104px;
+  margin-inline: auto;
+}
+
+.quote-dots {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+}
+
+.quote-dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.5);
+  transition: width 0.3s var(--ease), background 0.3s;
+}
+
+.quote-dots i[data-active='true'] { width: 24px; background: #fff; }
+
+.quote-controls button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgb(255 255 255 / 0.05);
+  border-radius: 50%;
+  background: rgb(8 10 18 / 0.85);
+  transition: background 0.2s;
+}
+
+@media (hover: hover) {
+  .quote-controls button:hover { background: #1b2030; }
+}
+
+@media (max-width: 720px) {
+  .testimonials {
+    padding-bottom: 112px;
+    background:
+      radial-gradient(60% 26% at 26% 46%, rgb(0 96 104 / 0.9), transparent),
+      radial-gradient(64% 30% at 80% 54%, rgb(0 62 138 / 0.9), transparent),
+      radial-gradient(70% 28% at 56% 66%, rgb(0 10 104 / 0.8), transparent);
+  }
+
+  .quotes { margin-block: 56px 40px; }
+  .quote blockquote { font-size: 20px; line-height: 28px; }
+}
