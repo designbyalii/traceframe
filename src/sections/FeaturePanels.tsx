@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { InformationCircleIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Logo } from '../components/Logo'
@@ -34,8 +35,8 @@ export function StackTracesPanel() {
   return (
     <>
       <div className="trace-notes">
-        {notes.map((note) => (
-          <p key={note} className="trace-note edge">
+        {notes.map((note, index) => (
+          <p key={note} className="trace-note edge" style={{ '--i': index } as CSSProperties}>
             <HugeiconsIcon icon={InformationCircleIcon} size={16} />
             {note}
           </p>
@@ -45,8 +46,10 @@ export function StackTracesPanel() {
       <div className="trace-code mono">
         {source.map((line, index) => {
           const number = firstLine + index
+          // The CSS turns these into the typing speed and the wait before each line.
+          const timing = { '--i': index, '--letters': Math.max(line.length, 1) } as CSSProperties
           return (
-            <div key={number} data-broken={number === brokenLine}>
+            <div key={number} data-broken={number === brokenLine} style={timing}>
               <span>{number}</span>
               <code>{line}</code>
             </div>
@@ -72,11 +75,18 @@ export function AlertingPanel() {
 /* ---------- Performance ---------- */
 
 const endpoints = [
-  { path: '/api/checkout', latency: '842ms', status: '+180% vs last week', slow: true },
-  { path: '/api/cart', latency: '120ms', status: 'normal' },
-  { path: '/api/user/profile', latency: '95ms', status: 'normal' },
-  { path: '/api/webhooks/stripe', latency: '210ms', status: 'normal' },
+  { path: '/api/checkout', latency: 842, increase: 180 },
+  { path: '/api/cart', latency: 120 },
+  { path: '/api/user/profile', latency: 95 },
+  { path: '/api/webhooks/stripe', latency: 210 },
 ]
+
+// A number that counts up from 0. The counting is done in Features.css.
+// Its width is set to the final number of digits, so the text beside it never moves.
+function CountUp({ value, sign = '' }: { value: number; sign?: string }) {
+  const style = { '--value': value, width: `${sign.length + String(value).length}ch` } as CSSProperties
+  return <span className="count" style={style}>{sign}</span>
+}
 
 export function PerformancePanel() {
   return (
@@ -89,8 +99,12 @@ export function PerformancePanel() {
               <stop offset="1" stopColor="#0d1830" stopOpacity="0.2" />
             </linearGradient>
           </defs>
-          <path d="M88 178 L196 168 L274 50 L324 66 L348 118 L404 180 L470 196 L70 196 Z" fill="url(#latency)" />
-          <path d="M70.5 24 V196.5 H468" fill="none" stroke="#8a8a8a" />
+          {/* The line leads the way while the graph is drawn, then fades out. */}
+          <g className="perf-area">
+            <path d="M88 178 L196 168 L274 50 L324 66 L348 118 L404 180 L470 196 L70 196 Z" fill="url(#latency)" />
+            <path className="perf-line" d="M70 196 L88 178 L196 168 L274 50 L324 66 L348 118 L404 180 L470 196" fill="none" stroke="#6f9bf0" strokeWidth="1.5" />
+          </g>
+          <path className="perf-axis" d="M70.5 24 V196.5 H468" fill="none" stroke="#8a8a8a" pathLength="1" />
           <g fill="#8f8f8f">
             <text x="58" y="38" textAnchor="end">2sec</text>
             <text x="58" y="115" textAnchor="end">1sec</text>
@@ -100,8 +114,8 @@ export function PerformancePanel() {
             <text x="450" y="222">4pm</text>
           </g>
           <g fill="#ffd600">
-            <circle cx="274" cy="50" r="4" />
-            <text x="274" y="38" textAnchor="middle">p95: 340ms → 2.1s</text>
+            <circle className="perf-point" cx="274" cy="50" r="4" />
+            <text className="perf-peak" x="274" y="38" textAnchor="middle">p95: 340ms → 2.1s</text>
           </g>
         </svg>
       </div>
@@ -109,11 +123,13 @@ export function PerformancePanel() {
         <div className="perf-row perf-head">
           <span>Endpoint</span><span>Latency</span><span>Status</span>
         </div>
-        {endpoints.map((endpoint) => (
-          <div className="perf-row" key={endpoint.path}>
-            <span>{endpoint.path}</span>
-            <span>{endpoint.latency}</span>
-            <span className={endpoint.slow ? 'perf-slow' : 'perf-ok'}>{endpoint.status}</span>
+        {endpoints.map(({ path, latency, increase }, index) => (
+          <div className="perf-row" key={path} style={{ '--i': index } as CSSProperties}>
+            <span>{path}</span>
+            <span><CountUp value={latency} />ms</span>
+            {increase
+              ? <span className="perf-slow"><CountUp value={increase} sign="+" />% vs last week</span>
+              : <span className="perf-ok">normal</span>}
           </div>
         ))}
       </div>
@@ -147,7 +163,11 @@ export function IntegrationsPanel() {
   return (
     <div className="tree">
       <svg className="tree-lines" width="400" height="371" fill="none" stroke="#2f9e4f">
-        <path d="M96 185.5H292M384 70.5H184a8 8 0 0 0-8 8V291.5a8 8 0 0 0 8 8H228" />
+        {/* One path from the logo to the middle row, and two that branch off it, up and down.
+            pathLength lets the CSS treat every path as 1 long, whatever its real length. */}
+        <path pathLength="1" d="M96 185.5H292" />
+        <path pathLength="1" d="M176 185.5V78.5a8 8 0 0 1 8-8H384" />
+        <path pathLength="1" d="M176 185.5V291.5a8 8 0 0 0 8 8H228" />
       </svg>
       <div className="tree-hub edge"><Logo /></div>
       {integrations.map((row, index) => (
