@@ -88,7 +88,6 @@ export function Hero() {
       <div className="hero-copy container">
         <h1>
           <em>Errors</em> happen. Finding them shouldn't take all day.
-        </h1>
         <p className="muted">
           Traceframe catches production errors the moment they happen with full stack traces and zero alert fatigue.
         </p>
