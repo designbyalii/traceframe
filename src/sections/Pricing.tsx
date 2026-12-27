@@ -6,13 +6,13 @@ import './Pricing.css'
 
 const plans = [
   {
-    name: 'Free Plan', price: '$0', period: '/month',
+    name: 'Free Plan', price: '$0', period: '/month',  popular: true,
     text: 'For side projects and small teams getting started.',
     features: ['Up to 5,000 events/month', '1 project', '7-day error retention', 'Community support'],
     action: 'Start free plan',
   },
   {
-    name: 'Team Plan', price: '$49', period: '/month', popular: true,
+    name: 'Team Plan', price: '$49', period: '/month',
     text: 'For teams shipping in production, every day.',
     features: ['Up to 100,000 events/month', 'Unlimited projects', '90-day error retention', 'Slack, PagerDuty, GitHub, Linear integrations'],
     action: 'Start free trial',
