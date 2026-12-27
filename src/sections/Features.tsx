@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Button } from '../components/Button'
 import { SectionHeading } from '../components/SectionHeading'
 import { AlertingPanel, IntegrationsPanel, PerformancePanel, StackTracesPanel } from './FeaturePanels'
@@ -38,7 +38,23 @@ const tabs = [
 export function Features() {
   const [active, setActive] = useState(0)
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
+  const panel = useRef<HTMLDivElement>(null)
+  const [entered, setEntered] = useState(false)
   const { id, title, text, Panel } = tabs[active]
+
+  // Hold the first animation until the panel has been scrolled into view.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        setEntered(true)
+        observer.disconnect()
+      },
+      { threshold: 0.4 },
+    )
+    observer.observe(panel.current!)
+    return () => observer.disconnect()
+  }, [])
 
   // Left and right arrow keys move between tabs, as screen reader users expect.
   function onKeyDown(event: KeyboardEvent) {
@@ -78,10 +94,14 @@ export function Features() {
       </div>
 
       <div id="feature-panel" role="tabpanel" aria-labelledby={`tab-${id}`}>
-        {/* The key makes React build a new panel for each tab, which replays the fade-in. */}
-        <div key={id} className={`panel panel-${id}`} aria-hidden="true">
+        <div className="panel" ref={panel} data-tab={id} data-entered={entered} aria-hidden="true">
+          {/* The lights stay in place between tabs, so they can drift instead of starting over. */}
+          <div className="panel-glows"><i /><i /></div>
           <div className="dots" />
-          <Panel />
+          {/* The key makes React build a new scene for each tab, which replays its animation. */}
+          <div key={id} className={`scene scene-${id}`}>
+            <Panel />
+          </div>
         </div>
         <div className="features-foot">
           <div>
